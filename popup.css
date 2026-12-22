@@ -1,0 +1,138 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1c1d20;
+  --muted-fg: #6b6f76;
+  --line: #e4e6ea;
+  --accent: #2f6fed;
+  --track: #d8dbe0;
+  --hover: #f3f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1f22;
+    --fg: #e9eaec;
+    --muted-fg: #9aa0a8;
+    --line: #313338;
+    --accent: #5b8cff;
+    --track: #43464d;
+    --hover: #2a2c31;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 340px;
+  margin: 0;
+  padding: 6px 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 16px;
+  color: var(--muted-fg);
+  text-align: center;
+}
+
+.tab {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab:last-child { border-bottom: 0; }
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 4px;
+  margin: 0 0 6px -4px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.head:hover { background: var(--hover); }
+
+.head img {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.head .title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mute,
+.reset,
+.save {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--muted-fg);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mute:hover,
+.reset:hover,
+.save:hover { background: var(--hover); }
+.reset:disabled {
+  background: none;
+  opacity: 0.35;
+  cursor: default;
+}
+.mute[aria-pressed="true"],
+.save[aria-pressed="true"] { color: var(--accent); }
+
+input[type="range"] {
+  flex: 1;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  background: none;
+  cursor: pointer;
+}
+
+.value {
+  flex: none;
+  width: 38px;
+  color: var(--muted-fg);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.note {
+  margin: 4px 0 0;
+  color: var(--muted-fg);
+  font-size: 11px;
+}
+
+.note[hidden] { display: none; }
+
+.is-muted .value,
+.is-muted input[type="range"] { opacity: 0.45; }
